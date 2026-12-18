@@ -21,6 +21,10 @@
 .mini > div:nth-child(odd) { border-right: 2px solid var(--ink); }
 .mini > div:nth-child(1), .mini > div:nth-child(4) { background: var(--butter); }
 .mini b { font-family: var(--display); font-weight: 400; font-size: 36px; line-height: 1; color: var(--wine); }
+.seletor { display: flex; gap: 8px; margin: 0 0 12px; }
+.seletor button { flex: 1; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; padding: 10px 8px; border: 2px solid var(--ink); border-radius: 999px; background: var(--butter-light); color: var(--ink); cursor: pointer; }
+.seletor button[aria-pressed="true"] { background: var(--wine); color: var(--butter-light); box-shadow: 3px 3px 0 var(--ink); }
+.destaque .sel[hidden] { display: none; }
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><polygon id="estrela" points="50,0 59.2,27.8 85.4,14.6 72.2,40.8 100,50 72.2,59.2 85.4,85.4 59.2,72.2 50,100 40.8,72.2 14.6,85.4 27.8,59.2 0,50 27.8,40.8 14.6,14.6 40.8,27.8"/></defs></svg>
@@ -34,7 +38,7 @@
     </div>
     <div>
       <h1>mídia kit | UGC</h1>
-      <span class="selo">edição 2026</span>
+      <span class="selo">edi��o 2026</span>
       <p class="serif">creator que também é do marketing: eu entendo pra quem a sua marca fala antes do roteiro e olho o que rodou depois do post.</p>
       <div class="btns">
         <a class="btn v" href="#contato">chamar pra uma parceria</a>
@@ -44,7 +48,7 @@
   </div>
   <div class="cards">
     <article class="card y"><span class="mono">antes</span><h3>por onde começar</h3><p>entendo pra quem a sua marca fala e qual mensagem faz essa pessoa parar.</p></article>
-    <article class="card"><span class="mono">durante</span><h3>roteiro e gravação</h3><p>eu penso, gravo e edito, com cara de conteúdo meu e não de anúncio.</p></article>
+    <article class="card"><span class="mono">durante</span><h3>roteiro e grava��o</h3><p>eu penso, gravo e edito, com cara de conte�do meu e n�o de an�ncio.</p></article>
     <article class="card w"><span class="mono">depois</span><h3>o que rodou</h3><p>olho os números do post e te conto o que funcionou.</p></article>
   </div>
 </section>
@@ -53,37 +57,38 @@
 <section class="wrap" id="insights">
   <div class="mono">os números do perfil</div>
   <h2>os números<em> ⭐️</em></h2>
-  <div class="painel">
-    <header class="mono"><span>painel profissional do instagram</span><span>17/11 a 16/12/2026</span></header>
+  <div class="seletor" role="group" aria-label="período dos números"><button type="button" data-d="30" aria-pressed="true">30 dias</button><button type="button" data-d="60" aria-pressed="false">60 dias</button><button type="button" data-d="90" aria-pressed="false">90 dias</button></div>
+<div class="painel">
+    <header class="mono"><span>painel profissional do instagram</span><span id="p-datas">17/11 a 16/12/2026</span></header>
     <div class="destaque">
       <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#estrela"/></svg>
-      <span class="mono">visualizações em 30 dias</span>
-      <b>768 mil</b>
-      <i class="sel">+267% vs. os 30 dias antes</i>
-      <p>520 mil vieram de quem ainda não me seguia, e é nesse público novo que a sua marca aparece.</p>
+      <span class="mono" id="p-rotulo">visualizações em 30 dias</span>
+      <b id="p-views">768 mil</b>
+      <i class="sel" id="p-delta">+267% vs. os 30 dias antes</i>
+      <p id="p-texto">520 mil vieram de quem ainda não me seguia, e é nesse público novo que a sua marca aparece.</p>
     </div>
     <div class="mini">
-      <div><b>509 mil</b><span class="mono">contas alcançadas</span></div>
-      <div><b>75 mil</b><span class="mono">interações</span></div>
-      <div><b>3,6 mil</b><span class="mono">visitas ao perfil</span></div>
-      <div><b>4.593</b><span class="mono">seguidores</span></div>
+      <div><b id="p-alc">509 mil</b><span class="mono">contas alcançadas</span></div>
+      <div><b id="p-reels">617 mil</b><span class="mono">visualizações em reels</span></div>
+      <div><b id="p-novos">+191</b><span class="mono">novos seguidores</span></div>
+      <div><b>4.596</b><span class="mono">seguidores hoje</span></div>
     </div>
   </div>
-  <div class="mono" style="margin-top:10px">quem me acompanha · 90 dias até 22/11/2026</div>
+  <div class="mono" style="margin-top:10px" id="p-pub">quem me acompanha · 17/11 a 16/12/2026</div>
   <div class="dupla">
     <div class="grupo"><header class="mono">faixa etária</header>
       <div class="barras" style="padding:14px 18px">
-        <div class="barra"><span>18 a 24</span><i><s style="width:14.8%"></s></i><b>14,8%</b></div>
-        <div class="barra"><span>25 a 34</span><i><s style="width:54.5%"></s></i><b>54,5%</b></div>
+        <div class="barra"><span>13 a 17</span><i><s style="width:0.3%"></s></i><b>0,3%</b></div>
+        <div class="barra"><span>18 a 24</span><i><s style="width:14.4%"></s></i><b>14,4%</b></div>
+        <div class="barra"><span>25 a 34</span><i><s style="width:54.7%"></s></i><b>54,7%</b></div>
         <div class="barra"><span>35 a 44</span><i><s style="width:18.7%"></s></i><b>18,7%</b></div>
-        <div class="barra"><span>45 a 54</span><i><s style="width:8.1%"></s></i><b>8,1%</b></div>
-        <div class="barra"><span>55 ou mais</span><i><s style="width:3.6%"></s></i><b>3,6%</b></div>
+        <div class="barra"><span>45 ou mais</span><i><s style="width:11.9%"></s></i><b>11,9%</b></div>
       </div>
     </div>
     <div class="stats" style="align-content:start">
-      <div class="stat"><b>53,1%</b><span class="mono">mulheres, 46,9% homens</span></div>
+      <div class="stat"><b>54%</b><span class="mono">mulheres, 46% homens</span></div>
       <div class="stat y"><b>92,1%</b><span class="mono">no brasil</span></div>
-      <div class="stat"><b>+1.173</b><span class="mono">seguidores em 90 dias</span></div>
+      <div class="stat"><b id="p-liq">+35</b><span class="mono" id="p-liqr">seguidores líquidos em 30 dias</span></div>
       <div class="stat y"><b>18h a 21h</b><span class="mono">horário mais ativo</span></div>
     </div>
   </div>
@@ -98,26 +103,26 @@
     section.wrap > p.serif.intro::before{content:"⭐️";position:absolute;left:16px;top:16px;font-size:24px;font-style:normal}
     section.wrap > p.serif.intro b{font-family:var(--display);font-style:normal;font-weight:400;color:var(--butter)}
   </style>
-  <p class="serif intro">comecei as publis em novembro de 2026 e já fiz parceria com <b>Bascchi</b>, <b>Óticas Prevent</b>, <b>York Cookies</b>, <b>Okinawa Onigiriya</b>, <b>Iwa Sushi</b> e <b>Ana Rocha Studio</b>. esses são os reels do meu perfil que mais rodaram e os das marcas.</p>
+  <p class="serif intro">comecei as publis em novembro de 2026 e j� fiz parceria com <b>Bascchi</b>, <b>�ticas Prevent</b>, <b>York Cookies</b>, <b>Okinawa Onigiriya</b>, <b>Iwa Sushi</b> e <b>Ana Rocha Studio</b>. esses s�o os reels do meu perfil que mais rodaram e os das marcas.</p>
   <div class="cards">
-    <article class="card y"><span class="mono">reel · 13/11/2026</span><h3>Bascchi</h3><p>teste às cegas com o namorado, provando cada combinação sem olhar.</p></article>
-    <article class="card w"><span class="mono">reel e stories · nov/2026 a fev/2027</span><h3>Óticas Prevent</h3><p>visita à loja, escolha da armação e 12 semanas de stories com o link da campanha.</p></article>
+    <article class="card y"><span class="mono">reel � 13/11/2026</span><h3>Bascchi</h3><p>teste �s cegas com o namorado, provando cada combina��o sem olhar.</p></article>
+    <article class="card w"><span class="mono">reel e stories � nov/2026 a fev/2027</span><h3>�ticas Prevent</h3><p>visita � loja, escolha da arma��o e 12 semanas de stories com o link da campanha.</p></article>
     <article class="card"><span class="mono">reel</span><h3>York Cookies</h3><p>provei oito sabores de cookie de natal, um por um.</p></article>
     <article class="card y"><span class="mono">reel</span><h3>Okinawa Onigiriya</h3><p>provei quatro sanduíches de onigiri e contei qual me ganhou.</p></article>
-    <article class="card"><span class="mono">reel</span><h3>Iwa Sushi</h3><p>levei minha mãe e meu irmão pra conhecer o restaurante em são bernardo.</p></article>
+    <article class="card"><span class="mono">reel</span><h3>Iwa Sushi</h3><p>levei minha m�e e meu irm�o pra conhecer o restaurante em s�o bernardo.</p></article>
     <article class="card w"><span class="mono">reel</span><h3>Ana Rocha Studio</h3><p>brow lamination e lash lifting, contados do jeito que eu sinto.</p></article>
   </div>
   <div class="reels">
     <a class="reel" href="https://www.instagram.com/sarloren/reel/Dd5T6qjtiP8/" target="_blank" rel="noopener"><img src="Dd5T6qjtiP8.jpg" alt="capa do reel ta paz diva" loading="lazy"><span class="v top">1,7 mi</span><span class="t">ta paz diva</span></a>
-    <a class="reel" href="https://www.instagram.com/sarloren/reel/Dg-rF9ShMo7/" target="_blank" rel="noopener"><img src="Dg-rF9ShMo7.jpg" alt="capa do reel não é óbvio, mor?" loading="lazy"><span class="v">198 mil</span><span class="t">não é óbvio, mor?</span></a>
-    <a class="reel" href="https://www.instagram.com/sarloren/reel/Df7gfS0Bumq/" target="_blank" rel="noopener"><img src="Df7gfS0Bumq.jpg" alt="capa do reel 7h da manhã com o som no talo" loading="lazy"><span class="v">241 mil</span><span class="t">7h da manhã com o som no talo</span></a>
+    <a class="reel" href="https://www.instagram.com/sarloren/reel/Dg-rF9ShMo7/" target="_blank" rel="noopener"><img src="Dg-rF9ShMo7.jpg" alt="capa do reel n�o � �bvio, mor?" loading="lazy"><span class="v">198 mil</span><span class="t">n�o � �bvio, mor?</span></a>
+    <a class="reel" href="https://www.instagram.com/sarloren/reel/Df7gfS0Bumq/" target="_blank" rel="noopener"><img src="Df7gfS0Bumq.jpg" alt="capa do reel 7h da manh� com o som no talo" loading="lazy"><span class="v">241 mil</span><span class="t">7h da manh� com o som no talo</span></a>
     <a class="reel" href="https://www.instagram.com/sarloren/reel/Df-D3e5PQhq/" target="_blank" rel="noopener"><img src="Df-D3e5PQhq.jpg" alt="capa do reel home office e o choro no intervalo" loading="lazy"><span class="v">144 mil</span><span class="t">home office e o choro no intervalo</span></a>
     <a class="reel" href="https://www.instagram.com/sarloren/reel/DfxqsVyhs4E/" target="_blank" rel="noopener"><img src="DfxqsVyhs4E.jpg" alt="capa do reel forró saborear vol. 3" loading="lazy"><span class="v">5.346</span><span class="t">forró saborear vol. 3</span></a>
     <a class="reel" href="https://www.instagram.com/sarloren/reel/DdHdszBsnsg/" target="_blank" rel="noopener"><img src="DdHdszBsnsg.jpg" alt="capa do reel a teoria das janelas quebradas" loading="lazy"><span class="v">4.642</span><span class="t">a teoria das janelas quebradas</span></a>
     <a class="reel" href="https://www.instagram.com/sarloren/reel/Dfr9zTRBwDf/" target="_blank" rel="noopener"><img src="Dfr9zTRBwDf.jpg" alt="capa do reel teste às cegas, publi bascchi" loading="lazy"><span class="v">5.134</span><span class="t">teste às cegas, publi bascchi</span></a>
     <a class="reel" href="https://www.instagram.com/sarloren/reel/DgDdiLnh2LB/" target="_blank" rel="noopener"><img src="DgDdiLnh2LB.jpg" alt="capa do reel publi óticas prevent" loading="lazy"><span class="v">2.734</span><span class="t">publi óticas prevent</span></a>
     <a class="reel" href="https://www.instagram.com/sarloren/reel/Dg2jHb1v2Vn/" target="_blank" rel="noopener"><img src="Dg2jHb1v2Vn.jpg" alt="capa do reel natal em forma de cookie, york cookies" loading="lazy"><span class="v">2.921</span><span class="t">natal em forma de cookie, york cookies</span></a>
-    <a class="reel" href="https://www.instagram.com/sarloren/reel/Dg00zqdN2mR/" target="_blank" rel="noopener"><img src="Dg00zqdN2mR.jpg" alt="capa do reel iwa sushi são bernardo" loading="lazy"><span class="v">2.825</span><span class="t">iwa sushi são bernardo</span></a>
+    <a class="reel" href="https://www.instagram.com/sarloren/reel/Dg00zqdN2mR/" target="_blank" rel="noopener"><img src="Dg00zqdN2mR.jpg" alt="capa do reel iwa sushi s�o bernardo" loading="lazy"><span class="v">2.825</span><span class="t">iwa sushi s�o bernardo</span></a>
     <a class="reel" href="https://www.instagram.com/sarloren/reel/Dgvse4LtRFY/" target="_blank" rel="noopener"><img src="Dgvse4LtRFY.jpg" alt="capa do reel sanduíche de onigiri, okinawa" loading="lazy"><span class="v">2.654</span><span class="t">sanduíche de onigiri, okinawa</span></a>
     <a class="reel" href="https://www.instagram.com/sarloren/reel/DhDcjoCNdTo/" target="_blank" rel="noopener"><img src="DhDcjoCNdTo.jpg" alt="capa do reel brow lamination e lash lifting" loading="lazy"><span class="v">1.676</span><span class="t">brow lamination e lash lifting</span></a>
   </div>
@@ -130,7 +135,7 @@
   <h2>formatos e valores<em> | sob consulta</em></h2>
   <div class="cards">
     <article class="card"><span class="mono">no meu perfil</span><h3>stories</h3><p>sequência falada, com link ou cupom.</p></article>
-    <article class="card y"><span class="mono">no meu perfil</span><h3>reels</h3><p>roteiro, gravação e edição por mim.</p></article>
+    <article class="card y"><span class="mono">no meu perfil</span><h3>reels</h3><p>roteiro, grava��o e edi��o por mim.</p></article>
     <article class="card"><span class="mono">no meu perfil</span><h3>feed</h3><p>post ou carrossel com a minha cara.</p></article>
     <article class="card w"><span class="mono">no perfil da marca</span><h3>UGC</h3><p>vídeo pra marca postar no perfil dela ou usar em anúncio.</p></article>
   </div>
@@ -163,6 +168,34 @@
     function sel() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "selecionado, é só copiar"; }
     try { navigator.clipboard.writeText(t).then(function () { b.textContent = "copiado"; setTimeout(function () { b.textContent = "copiar e-mail"; }, 1800); }, sel); } catch (e) { sel(); }
   });
+})();
+</script>
+<script>
+(function(){
+  var D = {
+    30: {datas:"17/11 a 16/12/2026", views:"768 mil", delta:"+267% vs. os 30 dias antes", texto:"520 mil vieram de quem ainda não me seguia, e é nesse público novo que a sua marca aparece.", alc:"509 mil", reels:"617 mil", novos:"+191", liq:"+35"},
+    60: {datas:"18/10 a 16/12/2026", views:"977 mil", delta:"-46% vs. os 60 dias antes", texto:"644 mil vieram de quem ainda não me seguia, e é nesse público novo que a sua marca aparece.", alc:"588 mil", reels:"723 mil", novos:"+353", liq:"+9"},
+    90: {datas:"18/09 a 16/12/2026", views:"2,7 mi", delta:"+1.877% vs. os 90 dias antes", texto:"1,95 mi vieram de quem ainda não me seguia, e é nesse público novo que a sua marca aparece.", alc:"1,76 mi", reels:"2,4 mi", novos:"+1.787", liq:"+1.238"}
+  };
+  function $(id){return document.getElementById(id);}
+  function mostra(d){
+    var x = D[d];
+    $("p-datas").textContent = x.datas;
+    $("p-rotulo").textContent = "visualizações em " + d + " dias";
+    $("p-views").textContent = x.views;
+    $("p-delta").textContent = x.delta;
+    $("p-texto").textContent = x.texto;
+    $("p-alc").textContent = x.alc;
+    $("p-reels").textContent = x.reels;
+    $("p-novos").textContent = x.novos;
+    $("p-liq").textContent = x.liq;
+    $("p-liqr").textContent = "seguidores líquidos em " + d + " dias";
+    $("p-pub").textContent = "quem me acompanha · " + x.datas;
+    var b = document.querySelectorAll(".seletor button");
+    for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-d") === String(d) ? "true" : "false");
+  }
+  var bs = document.querySelectorAll(".seletor button");
+  for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function(){ mostra(this.getAttribute("data-d")); });
 })();
 </script>
 </body>
